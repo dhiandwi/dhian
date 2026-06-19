@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Florara — Landing Page Iklan (3 Variasi)</title>
+
+<!-- JERP design system tokens -->
+<link rel="stylesheet" href="_ds/jerp-design-system-ceefc361-c37b-46bf-8bfa-1f5c03a47cf4/tokens/fonts.css">
+<link rel="stylesheet" href="_ds/jerp-design-system-ceefc361-c37b-46bf-8bfa-1f5c03a47cf4/tokens/colors.css">
+<link rel="stylesheet" href="_ds/jerp-design-system-ceefc361-c37b-46bf-8bfa-1f5c03a47cf4/tokens/typography.css">
+<link rel="stylesheet" href="_ds/jerp-design-system-ceefc361-c37b-46bf-8bfa-1f5c03a47cf4/tokens/spacing.css">
+
+<style>
+  * { box-sizing: border-box; }
+  html, body { margin: 0; padding: 0; }
+  body { background: #EAEEF1; -webkit-font-smoothing: antialiased; }
+
+  .fl-mono { font-family: "IBM Plex Mono", monospace; font-variant-numeric: tabular-nums; }
+
+  /* hide scrollbars inside phone screens */
+  .fl-screen { scrollbar-width: none; -ms-overflow-style: none; }
+  .fl-screen::-webkit-scrollbar { width: 0; height: 0; }
+
+  .fl-root { font-size: 14px; line-height: 1.5; }
+  .fl-root h1, .fl-root h2, .fl-root p { text-wrap: pretty; }
+  .fl-root img { display: block; max-width: 100%; }
+
+  .fl-fade { animation: flFade .32s ease both; }
+  @keyframes flFade { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: none; } }
+
+  /* range slider */
+  .fl-range { -webkit-appearance: none; appearance: none; height: 6px; border-radius: 999px;
+    background: var(--line); outline: none; }
+  .fl-range::-webkit-slider-thumb { -webkit-appearance: none; appearance: none; width: 22px; height: 22px;
+    border-radius: 50%; background: var(--accent); cursor: pointer; border: 3px solid #fff;
+    box-shadow: 0 2px 6px rgba(0,0,0,.25); }
+  .fl-range::-moz-range-thumb { width: 22px; height: 22px; border-radius: 50%; background: var(--accent);
+    cursor: pointer; border: 3px solid #fff; box-shadow: 0 2px 6px rgba(0,0,0,.25); }
+
+  .fl-wa-btn { transition: transform .12s ease, box-shadow .12s ease; }
+  .fl-wa-btn:hover { transform: translateY(-1px); filter: brightness(1.03); }
+  .fl-wa-btn:active { transform: translateY(1px); }
+  .fl-focus-btn:hover { background: #F3F4F6; }
+  a { -webkit-tap-highlight-color: transparent; }
+</style>
+</head>
+<body>
+<div id="root"></div>
+
+<template id="__bundler_thumbnail">
+  <svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
+    <rect width="100" height="100" rx="20" fill="#2563EB"/>
+    <path d="M50 24S33 42 33 54a17 17 0 1 0 34 0C67 42 50 24 50 24z" fill="#fff"/>
+    <circle cx="50" cy="56" r="7" fill="#3B82F6"/>
+  </svg>
+</template>
+
+<!-- React + Babel (pinned) -->
+<script src="https://unpkg.com/react@18.3.1/umd/react.development.js" integrity="sha384-hD6/rw4ppMLGNu3tX5cjIb+uRZ7UkRJ6BPkLpg4hAu/6onKUg4lLsHAs9EBPT82L" crossorigin="anonymous"></script>
+<script src="https://unpkg.com/react-dom@18.3.1/umd/react-dom.development.js" integrity="sha384-u6aeetuaXnQ38mYT8rp6sbXaQe3NL9t+IBXmnYxwkUI2Hw4bsp2Wvmx4yRQF1uAm" crossorigin="anonymous"></script>
+<script src="https://unpkg.com/@babel/standalone@7.29.0/babel.min.js" integrity="sha384-m08KidiNqLdpJqLq95G/LEi8Qvjl/xUYll3QILypMoQ65QorJ9Lvtp2RXYGBFj1y" crossorigin="anonymous"></script>
+
+<!-- user-fillable image placeholders -->
+<script src="image-slot.js"></script>
+
+<!-- Florara app -->
+<script src="florara-data.js"></script>
+<script type="text/babel" src="florara-shared.jsx"></script>
+<script type="text/babel" src="florara-variations.jsx"></script>
+<script type="text/babel" src="florara-board.jsx"></script>
+</body>
+</html>
